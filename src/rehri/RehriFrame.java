@@ -1,0 +1,188 @@
+package src.rehri;
+
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingUtilities;
+import src.rehri.service.RehriService;
+import src.rehri.structures.ArrivalNode;
+import src.rehri.structures.RoundList;
+import src.rehri.structures.RoundNode;
+
+// this is the window
+// it only reads choices and shows results
+public class RehriFrame extends JFrame {
+    private final RehriService service = new RehriService();
+
+    public RehriFrame() {
+        super("Rehri");
+
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.addTab("Find", createFindTab());
+        tabs.addTab("Vendor round", createRoundTab());
+        tabs.addTab("Report", createReportTab());
+        add(tabs);
+
+        setSize(480, 360);
+        setLocationRelativeTo(null);               // centre of the screen
+        setDefaultCloseOperation(EXIT_ON_CLOSE);   // closing ends the program
+    }
+
+    private JPanel createFindTab() {
+        JComboBox<Integer> zoneBox = createNumberBox(1, 5);
+        JComboBox<String> dayBox = createDayBox();
+        JComboBox<Integer> hourBox = createNumberBox(0, 23);
+        hourBox.setSelectedItem(10);
+        JTextArea output = createOutput();
+        JButton button = new JButton("Who is coming?");
+
+        button.addActionListener(event -> {
+            int zoneId = (Integer) zoneBox.getSelectedItem();
+            boolean weekend = dayBox.getSelectedIndex() == 1;
+            int hour = (Integer) hourBox.getSelectedItem();
+            int start = hour * 60;    // hours to minutes
+            int end = start + 120;    // two hours later
+
+            List<ArrivalNode> arrivals = service.getArrivals(zoneId, weekend, start, end);
+
+            output.setText("");
+            if (arrivals.isEmpty()) {
+                output.setText("Nobody is expected in these 2 hours");
+            }
+            for (ArrivalNode arrival : arrivals) {
+                output.append("Vendor " + arrival.vendorId + " at about " + formatTime(arrival.minute)
+                + " (confidence " + arrival.confidence + "%)\n");
+            }
+        });
+
+        JPanel form = createForm();
+        addRow(form, "Zone", zoneBox);
+        addRow(form, "Day", dayBox);
+        addRow(form, "From hour", hourBox);
+        return createTab(form, button, output);
+    }
+
+    private JPanel createRoundTab() {
+        JComboBox<Integer> vendorBox = createNumberBox(1, 6);
+        JComboBox<String> dayBox = createDayBox();
+        JTextArea output = createOutput();
+        JButton button = new JButton("Show round");
+
+        button.addActionListener(event -> {
+            int vendorId = (Integer) vendorBox.getSelectedItem();
+            boolean weekend = dayBox.getSelectedIndex() == 1;
+
+            RoundList round = service.getRound(vendorId, weekend);
+            RoundNode stop = round.getHead();
+
+            output.setText("");
+            if (stop == null) {
+                output.setText("No pattern yet");
+                return;
+            }
+            do {
+                output.append("Zone " + stop.zoneId + " at about "
+                        + formatTime(stop.usualMinute)
+                        + " (confidence " + stop.confidence + "%)\n");
+                stop = stop.next;
+            } while (stop != round.getHead());
+        });
+
+        JPanel form = createForm();
+        addRow(form, "Vendor", vendorBox);
+        addRow(form, "Day", dayBox);
+        return createTab(form, button, output);
+    }
+
+    private JPanel createReportTab() {
+        JComboBox<Integer> vendorBox = createNumberBox(1, 6);
+        JComboBox<Integer> zoneBox = createNumberBox(1, 5);
+        JComboBox<Integer> hourBox = createNumberBox(0, 23);
+        JComboBox<Integer> minuteBox = createNumberBox(0, 59);
+        JTextArea output = createOutput();
+        JButton button = new JButton("Save sighting");
+
+        button.addActionListener(event -> {
+            int vendorId = (Integer) vendorBox.getSelectedItem();
+            int zoneId = (Integer) zoneBox.getSelectedItem();
+            int hour = (Integer) hourBox.getSelectedItem();
+            int minute = (Integer) minuteBox.getSelectedItem();
+
+            service.report(vendorId, zoneId, hour, minute);
+            output.setText("Saved!\n Total sightings: " + service.countSightings());
+        });
+
+        JPanel form = createForm();
+        addRow(form, "Vendor", vendorBox);
+        addRow(form, "Zone", zoneBox);
+        addRow(form, "Hour", hourBox);
+        addRow(form, "Minute", minuteBox);
+        return createTab(form, button, output);
+    }
+
+    // helper functions that are used by all 3 tabs
+
+    private JComboBox<Integer> createNumberBox(int lowest, int highest) {
+        JComboBox<Integer> box = new JComboBox<>();
+        for (int number = lowest; number <= highest; number++) {
+            box.addItem(number);
+        }
+        return box;
+    }
+
+    private JComboBox<String> createDayBox() {
+        JComboBox<String> box = new JComboBox<>();
+        box.addItem("Weekday");
+        box.addItem("Weekend");
+        return box;
+    }
+
+    private JTextArea createOutput() {
+        JTextArea output = new JTextArea();
+        output.setEditable(false);
+        return output;
+    }
+
+    // A grid with two columns: label on the left and box on the right
+    private JPanel createForm() {
+        return new JPanel(new GridLayout(0, 2, 8, 8));
+    }
+
+    private void addRow(JPanel form, String text, JComboBox<?> box) {
+        form.add(new JLabel(text));
+        form.add(box);
+    }
+
+    // form on top, button under it, results below
+    private JPanel createTab(JPanel form, JButton button, JTextArea output) {
+        JPanel top = new JPanel(new BorderLayout(8, 8));
+        top.add(form, BorderLayout.CENTER);
+        top.add(button, BorderLayout.SOUTH);
+
+        JPanel tab = new JPanel(new BorderLayout(8, 8));
+        tab.add(top, BorderLayout.NORTH);
+        tab.add(new JScrollPane(output), BorderLayout.CENTER);
+        return tab;
+    }
+
+    private String formatTime(int minuteOfDay) {
+        int hour = minuteOfDay / 60;
+        int minute = minuteOfDay % 60;
+        return String.format("%02d:%02d", hour, minute);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            RehriFrame frame = new RehriFrame();
+            frame.setVisible(true);
+        });
+    }
+}
