@@ -41,7 +41,7 @@ public class SimulatedSightingSource implements SightingSource {
     public List<Sighting> load() {
         List<Sighting> sightings = new ArrayList<>();
 
-        // Go from the oldest day up to the last day
+        // go from the oldest day up to the last day
         for (int daysAgo = numberOfDays - 1; daysAgo >= 0; daysAgo--) {
             LocalDate date = lastDay.minusDays(daysAgo);
             addSightingsForDay(date, sightings);
