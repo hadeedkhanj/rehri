@@ -1,4 +1,4 @@
-package src.rehri;
+package src.rehri.structures;
 
 public class RoundNode {
     public int zoneId;

@@ -1,4 +1,4 @@
-package src.rehri;
+package src.rehri.model;
 
 import java.time.LocalDateTime;
 

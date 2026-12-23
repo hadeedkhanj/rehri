@@ -1,4 +1,4 @@
-package src.rehri;
+package src.rehri.data;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import src.rehri.model.Sighting;
 
 // making fake sightings, because i dont have real reports yet
 public class SimulatedSightingSource implements SightingSource {

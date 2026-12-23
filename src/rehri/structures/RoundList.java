@@ -1,4 +1,4 @@
-package src.rehri;
+package src.rehri.structures;
 
 //a circular linked list because vendor round repeats every day and after the last step we go back to the first
 

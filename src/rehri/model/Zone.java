@@ -1,4 +1,4 @@
-package src.rehri;
+package src.rehri.model;
 
 public class Zone {
     private final int id;
