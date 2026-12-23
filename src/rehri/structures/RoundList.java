@@ -37,4 +37,16 @@ public class RoundList {
 
         return head;   // all stops have passed, so the next is tomorrow's first
     }
+
+    public void print() {
+        if (head == null) {
+            System.out.println("No pattern yet");
+            return;
+        }
+        RoundNode current = head;
+        do {
+            System.out.println("Zone " + current.zoneId + " at minute " + current.usualMinute + " with confidence " + current.confidence);
+            current = current.next;
+        } while (current != head);
+}
 }

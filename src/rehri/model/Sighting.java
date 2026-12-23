@@ -1,5 +1,7 @@
 package src.rehri.model;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Sighting {
@@ -23,6 +25,11 @@ public class Sighting {
     // converting normal time to smth like 1040 so we can sort and take medians easily
     public int getMinuteOfDay() {
          return time.getHour() * 60 + time.getMinute();
+    }
+
+    public boolean isWeekend() {
+        DayOfWeek day = time.getDayOfWeek();
+        return day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY;
     }
 
     @Override
