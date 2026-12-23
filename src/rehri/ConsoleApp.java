@@ -33,7 +33,7 @@ public class ConsoleApp {
         app.run();
     }
 
-    // menu keeps on showing until user presses 4
+    // menu keeps on showing until user presses 41
     private void run() {
         int choice = 0;
 
@@ -149,7 +149,7 @@ public class ConsoleApp {
         } while (stop != round.getHead());
     }
 
-    // A new report is added, and the next search learns from it too
+    // a new report is added and the next search learns from it too
     private void reportSighting() {
         int vendorId = askNumber("Vendor", 1, NUMBER_OF_VENDORS);
         int zoneId = askNumber("Zone", 1, NUMBER_OF_ZONES);
@@ -161,6 +161,6 @@ public class ConsoleApp {
                 TODAY.atTime(hour, minute), reporterId);
         sightings.add(sighting);
 
-        System.out.println("Saved. Total sightings: " + sightings.size());
+        System.out.println("The sighting has been saved\n Total sightings: " + sightings.size());
     }
 }
