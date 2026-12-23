@@ -73,7 +73,7 @@ public class Main {
 
         // example of who comes between 10:00 am (600) and 12:00pm (720)?
         for (ArrivalNode arrival : zoneOne.findBetween(600, 720)) {
-            System.out.println("Vendor " + arrival.vendorId + " at minute " + arrival.minute);
+            System.out.println(Names.vendor(arrival.vendorId) + " at minute " + arrival.minute);
         }
 
 

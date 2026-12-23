@@ -16,6 +16,7 @@ import src.rehri.service.RehriService;
 import src.rehri.structures.ArrivalNode;
 import src.rehri.structures.RoundList;
 import src.rehri.structures.RoundNode;
+import src.rehri.model.Names;
 
 // this is the window
 // it only reads choices and shows results
@@ -37,7 +38,7 @@ public class RehriFrame extends JFrame {
     }
 
     private JPanel createFindTab() {
-        JComboBox<Integer> zoneBox = createNumberBox(1, 5);
+        JComboBox<String> zoneBox = createNameBox(Names.ZONES);
         JComboBox<String> dayBox = createDayBox();
         JComboBox<Integer> hourBox = createNumberBox(0, 23);
         hourBox.setSelectedItem(10);
@@ -45,7 +46,7 @@ public class RehriFrame extends JFrame {
         JButton button = new JButton("Who is coming?");
 
         button.addActionListener(event -> {
-            int zoneId = (Integer) zoneBox.getSelectedItem();
+            int zoneId = zoneBox.getSelectedIndex() + 1;
             boolean weekend = dayBox.getSelectedIndex() == 1;
             int hour = (Integer) hourBox.getSelectedItem();
             int start = hour * 60;    // hours to minutes
@@ -58,7 +59,7 @@ public class RehriFrame extends JFrame {
                 output.setText("Nobody is expected in these 2 hours");
             }
             for (ArrivalNode arrival : arrivals) {
-                output.append("Vendor " + arrival.vendorId + " at about " + formatTime(arrival.minute)
+                output.append(Names.vendor(arrival.vendorId) + " at about " + formatTime(arrival.minute)
                 + " (confidence " + arrival.confidence + "%)\n");
             }
         });
@@ -71,13 +72,13 @@ public class RehriFrame extends JFrame {
     }
 
     private JPanel createRoundTab() {
-        JComboBox<Integer> vendorBox = createNumberBox(1, 6);
+        JComboBox<String> vendorBox = createNameBox(Names.VENDORS);
         JComboBox<String> dayBox = createDayBox();
         JTextArea output = createOutput();
         JButton button = new JButton("Show round");
 
         button.addActionListener(event -> {
-            int vendorId = (Integer) vendorBox.getSelectedItem();
+            int vendorId = vendorBox.getSelectedIndex() + 1;
             boolean weekend = dayBox.getSelectedIndex() == 1;
 
             RoundList round = service.getRound(vendorId, weekend);
@@ -89,7 +90,7 @@ public class RehriFrame extends JFrame {
                 return;
             }
             do {
-                output.append("Zone " + stop.zoneId + " at about "
+                output.append(Names.zone(stop.zoneId) + " at about "
                         + formatTime(stop.usualMinute)
                         + " (confidence " + stop.confidence + "%)\n");
                 stop = stop.next;
@@ -103,16 +104,16 @@ public class RehriFrame extends JFrame {
     }
 
     private JPanel createReportTab() {
-        JComboBox<Integer> vendorBox = createNumberBox(1, 6);
-        JComboBox<Integer> zoneBox = createNumberBox(1, 5);
+        JComboBox<String> vendorBox = createNameBox(Names.VENDORS);
+        JComboBox<String> zoneBox = createNameBox(Names.ZONES);
         JComboBox<Integer> hourBox = createNumberBox(0, 23);
         JComboBox<Integer> minuteBox = createNumberBox(0, 59);
         JTextArea output = createOutput();
         JButton button = new JButton("Save sighting");
 
         button.addActionListener(event -> {
-            int vendorId = (Integer) vendorBox.getSelectedItem();
-            int zoneId = (Integer) zoneBox.getSelectedItem();
+            int vendorId = vendorBox.getSelectedIndex() + 1;
+            int zoneId = zoneBox.getSelectedIndex() + 1;
             int hour = (Integer) hourBox.getSelectedItem();
             int minute = (Integer) minuteBox.getSelectedItem();
 
@@ -145,13 +146,23 @@ public class RehriFrame extends JFrame {
         return box;
     }
 
+    // A dropdown filled with names
+    private JComboBox<String> createNameBox(String[] names) {
+        JComboBox<String> box = new JComboBox<>();
+        for (int index = 0; index < names.length; index++) {
+            int id = index + 1;    // list positions start at 0, our IDs at 1
+            box.addItem(names[index] + " (" + id + ")");
+        }
+        return box;
+    }
+
     private JTextArea createOutput() {
         JTextArea output = new JTextArea();
         output.setEditable(false);
         return output;
     }
 
-    // A grid with two columns: label on the left and box on the right
+    // grid with two columns: label on the left and box on the right
     private JPanel createForm() {
         return new JPanel(new GridLayout(0, 2, 8, 8));
     }

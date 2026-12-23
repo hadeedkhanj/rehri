@@ -11,6 +11,7 @@ import src.rehri.structures.ArrivalNode;
 import src.rehri.structures.ArrivalTree;
 import src.rehri.structures.RoundList;
 import src.rehri.structures.RoundNode;
+import src.rehri.model.Names;
 
 // this will be the menu
 public class ConsoleApp {
@@ -89,6 +90,7 @@ public class ConsoleApp {
     }
 
     private void showArrivals() {
+        printNames(Names.ZONES);
         int zoneId = askNumber("Zone", 1, NUMBER_OF_ZONES);
         boolean weekend = askWeekend();
         int hour = askNumber("From which hour", 0, 23);
@@ -104,7 +106,7 @@ public class ConsoleApp {
             System.out.println("Nobody is expected in the next 2 hours");
         }
         for (ArrivalNode arrival : arrivals) {
-            System.out.println("Vendor " + arrival.vendorId + " at about "
+            System.out.println(Names.vendor(arrival.vendorId) + " at about "
                     + formatTime(arrival.minute)
                     + " (confidence " + arrival.confidence + "%)");
         }
@@ -132,6 +134,7 @@ public class ConsoleApp {
     }
 
     private void showRound() {
+        printNames(Names.VENDORS);
         int vendorId = askNumber("Vendor", 1, NUMBER_OF_VENDORS);
         boolean weekend = askWeekend();
 
@@ -143,7 +146,7 @@ public class ConsoleApp {
             return;
         }
         do {
-            System.out.println("Zone " + stop.zoneId + " at about " + formatTime(stop.usualMinute)
+            System.out.println(Names.zone(stop.zoneId) + " at about " + formatTime(stop.usualMinute)
              + " (confidence " + stop.confidence + "%)");
             stop = stop.next;
         } while (stop != round.getHead());
@@ -151,7 +154,9 @@ public class ConsoleApp {
 
     // a new report is added and the next search learns from it too
     private void reportSighting() {
+        printNames(Names.VENDORS);
         int vendorId = askNumber("Vendor", 1, NUMBER_OF_VENDORS);
+        printNames(Names.ZONES);
         int zoneId = askNumber("Zone", 1, NUMBER_OF_ZONES);
         int hour = askNumber("Hour", 0, 23);
         int minute = askNumber("Minute", 0, 59);
@@ -162,5 +167,13 @@ public class ConsoleApp {
         sightings.add(sighting);
 
         System.out.println("The sighting has been saved\n Total sightings: " + sightings.size());
+    }
+
+    // prints each name with the number to type
+    private void printNames(String[] names) {
+        for (int index = 0; index < names.length; index++) {
+            int id = index + 1;     // list positions start at 0 and ids at 1 so index + 1
+            System.out.println(id + ". " + names[index]);
+        }
     }
 }
