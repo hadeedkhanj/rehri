@@ -22,5 +22,16 @@ public class Main {
         SightingSource source = new SimulatedSightingSource(LocalDate.of(2026, 12, 22), 28, 42);
         List<Sighting> all = source.load();
         System.out.println("Sightings: " + all.size());
+
+        RoundList round = new RoundList();
+        round.add(1, 960, 80);
+        round.add(2, 1020, 70);
+        round.add(3, 1095, 60);
+
+        RoundNode nextStop = round.findNextStop(1000);
+        System.out.println("Next zone: " + nextStop.zoneId);    // expect 2
+
+        RoundNode lateStop = round.findNextStop(1200);
+        System.out.println("After 8 pm: " + lateStop.zoneId);   // expect 1
     }
 }
