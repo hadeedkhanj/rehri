@@ -48,5 +48,11 @@ public class RoundList {
             System.out.println("Zone " + current.zoneId + " at minute " + current.usualMinute + " with confidence " + current.confidence);
             current = current.next;
         } while (current != head);
-}
+    }
+
+    public RoundNode getHead() {
+        return head;
+    }
+
+    
 }

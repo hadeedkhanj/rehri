@@ -52,5 +52,30 @@ public class Main {
         RoundList learned = learner.learn(all, 1, false);   // for all sightings, vendor 1, weekdays
         learned.print(); //zone x at minute y with confidence z
 
+        
+        //fifth test after creating the AVL tree for arrival
+        ArrivalTree zoneOne = new ArrivalTree();
+
+        // putting every vendor's zone 1 stop into the tree
+        for (int vendorId = 1; vendorId <= 6; vendorId++) {
+            RoundList vendorRound = learner.learn(all, vendorId, false);
+            RoundNode stop = vendorRound.getHead();
+            if (stop == null) {
+                continue;    // no pattern for this vendor
+            }
+            do {
+                if (stop.zoneId == 1) {
+                    zoneOne.add(stop.usualMinute, vendorId, stop.confidence);
+                }
+                stop = stop.next;
+            } while (stop != vendorRound.getHead()); // back to the starting node
+        }
+
+        // example of who comes between 10:00 am (600) and 12:00pm (720)?
+        for (ArrivalNode arrival : zoneOne.findBetween(600, 720)) {
+            System.out.println("Vendor " + arrival.vendorId + " at minute " + arrival.minute);
+        }
+
+
     }
 }
