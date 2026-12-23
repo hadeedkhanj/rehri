@@ -1,13 +1,15 @@
 package src.rehri;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+
 
 public class Main {
     public static void main(String[] args) {
 
         //just for testing
-        
+
         Zone gate = new Zone(1, "College Gate");   // ill rename to the real local zones later
         Vendor kulfi = new Vendor(1, "Kulfi wala", Category.FOOD, List.of("kulfi"), true);
         Vendor shoes = new Vendor(2, "Shoe stall", Category.CLOTHES_SHOES, List.of("shoes"), true);
@@ -16,5 +18,9 @@ public class Main {
 
         System.out.println(gate + " | " + kulfi + " | " + shoes);
         System.out.println(s + " -> minute of day " + s.getMinuteOfDay());
+
+        SightingSource source = new SimulatedSightingSource(LocalDate.of(2026, 12, 22), 28, 42);
+        List<Sighting> all = source.load();
+        System.out.println("Sightings: " + all.size());
     }
 }
