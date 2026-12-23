@@ -1,0 +1,20 @@
+package src.rehri;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+
+        //just for testing
+        
+        Zone gate = new Zone(1, "College Gate");   // ill rename to the real local zones later
+        Vendor kulfi = new Vendor(1, "Kulfi wala", Category.FOOD, List.of("kulfi"), true);
+        Vendor shoes = new Vendor(2, "Shoe stall", Category.CLOTHES_SHOES, List.of("shoes"), true);
+
+        Sighting s = new Sighting(1, 1, LocalDateTime.of(2026, 12, 14, 17, 20), 101);
+
+        System.out.println(gate + " | " + kulfi + " | " + shoes);
+        System.out.println(s + " -> minute of day " + s.getMinuteOfDay());
+    }
+}
