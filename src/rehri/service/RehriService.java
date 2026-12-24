@@ -56,6 +56,12 @@ public class RehriService {
         sightings.add(sighting);     // keep the list in memory up to date
     }
 
+    public void setListed(int vendorId, boolean listed) {
+        source.setListed(vendorId, listed);   // change the database
+        sightings.clear();                    // empty the old list
+        sightings.addAll(source.load());      // read it again
+    }
+
     public int countSightings() {
         return sightings.size();
     }

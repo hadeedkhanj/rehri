@@ -32,6 +32,7 @@ public class RehriFrame extends JFrame {
         tabs.addTab("Vendor round", createRoundTab());
         tabs.addTab("Report", createReportTab());
         tabs.addTab("Statistics", createStatisticsTab());
+        tabs.addTab("Vendors", createVendorsTab());
         add(tabs);
 
         setSize(480, 360);
@@ -128,6 +129,27 @@ public class RehriFrame extends JFrame {
         addRow(form, "Zone", zoneBox);
         addRow(form, "Hour", hourBox);
         addRow(form, "Minute", minuteBox);
+        return createTab(form, button, output);
+    }
+
+    private JPanel createVendorsTab() {
+        JComboBox<String> vendorBox = createNameBox(Names.VENDORS);
+        JComboBox<String> choiceBox = new JComboBox<>();
+        choiceBox.addItem("Show");   // position 0
+        choiceBox.addItem("Hide");   // position 1
+        JTextArea output = createOutput();
+        JButton button = new JButton("Apply");
+
+        button.addActionListener(event -> {
+            int vendorId = vendorBox.getSelectedIndex() + 1;
+            boolean listed = choiceBox.getSelectedIndex() == 0;
+            service.setListed(vendorId, listed);
+            output.setText("Done");
+        });
+
+        JPanel form = createForm();
+        addRow(form, "Vendor", vendorBox);
+        addRow(form, "Visibility", choiceBox);
         return createTab(form, button, output);
     }
 
