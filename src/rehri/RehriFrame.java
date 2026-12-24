@@ -17,6 +17,7 @@ import src.rehri.structures.ArrivalNode;
 import src.rehri.structures.RoundList;
 import src.rehri.structures.RoundNode;
 import src.rehri.model.Names;
+import src.rehri.data.ReportQueries;
 
 // this is the window
 // it only reads choices and shows results
@@ -30,6 +31,7 @@ public class RehriFrame extends JFrame {
         tabs.addTab("Find", createFindTab());
         tabs.addTab("Vendor round", createRoundTab());
         tabs.addTab("Report", createReportTab());
+        tabs.addTab("Statistics", createStatisticsTab());
         add(tabs);
 
         setSize(480, 360);
@@ -130,6 +132,17 @@ public class RehriFrame extends JFrame {
     }
 
     // helper functions that are used by all 3 tabs
+
+    private JPanel createStatisticsTab() {
+        ReportQueries queries = new ReportQueries();
+        JTextArea output = createOutput();
+        JButton button = new JButton("Show busiest zones");
+
+        // when clicked, ask the database and show the answer
+        button.addActionListener(event -> output.setText(queries.busiestZones()));
+
+        return createTab(createForm(), button, output);
+    }
 
     private JComboBox<Integer> createNumberBox(int lowest, int highest) {
         JComboBox<Integer> box = new JComboBox<>();
