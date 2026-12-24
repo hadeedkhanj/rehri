@@ -10,6 +10,7 @@ import src.rehri.structures.ArrivalNode;
 import src.rehri.structures.ArrivalTree;
 import src.rehri.structures.RoundList;
 import src.rehri.structures.RoundNode;
+import src.rehri.data.JdbcSightingSource;
 
 // this does the work
 // the window only asks this class for answers
@@ -21,8 +22,8 @@ public class RehriService {
     private final List<Sighting> sightings;
 
     public RehriService() {
-        // simulating 28 days of sightings till yesterday
-        SightingSource source = new SimulatedSightingSource(TODAY.minusDays(1), 28, 42);
+        // simulating 28 days of sightings till yesterday from the database
+        SightingSource source = new JdbcSightingSource();
         sightings = source.load();
     }
 
