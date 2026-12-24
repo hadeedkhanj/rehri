@@ -2,8 +2,6 @@ package src.rehri.service;
 
 import java.time.LocalDate;
 import java.util.List;
-import src.rehri.data.SightingSource;
-import src.rehri.data.SimulatedSightingSource;
 import src.rehri.engine.RoundLearner;
 import src.rehri.model.Sighting;
 import src.rehri.structures.ArrivalNode;
@@ -16,14 +14,13 @@ import src.rehri.data.JdbcSightingSource;
 // the window only asks this class for answers
 public class RehriService {
     private static final int NUMBER_OF_VENDORS = 6;
-    private static final LocalDate TODAY = LocalDate.of(2026, 12, 23);   //or whatever is the date today
+    private static final LocalDate TODAY = LocalDate.now();
 
     private final RoundLearner learner = new RoundLearner();
     private final List<Sighting> sightings;
+    private final JdbcSightingSource source = new JdbcSightingSource();
 
     public RehriService() {
-        // simulating 28 days of sightings till yesterday from the database
-        SightingSource source = new JdbcSightingSource();
         sightings = source.load();
     }
 
@@ -55,7 +52,8 @@ public class RehriService {
     public void report(int vendorId, int zoneId, int hour, int minute) {
         int reporterId = 1;    // no login yet
         Sighting sighting = new Sighting(vendorId, zoneId, TODAY.atTime(hour, minute), reporterId);
-        sightings.add(sighting);
+        source.save(sighting);       // to save it in MySQL
+        sightings.add(sighting);     // keep the list in memory up to date
     }
 
     public int countSightings() {
