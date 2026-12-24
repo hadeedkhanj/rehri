@@ -129,6 +129,18 @@ public class RehriFrame extends JFrame {
         addRow(form, "Zone", zoneBox);
         addRow(form, "Hour", hourBox);
         addRow(form, "Minute", minuteBox);
+
+        JButton deleteButton = new JButton("Delete newest report");
+
+        // runs when the button is clicked
+        deleteButton.addActionListener(event -> {
+            service.deleteNewestReport();
+            output.setText("Deleted!\n Total sightings: " + service.countSightings());
+        });
+
+        form.add(new JLabel(""));    // empty left cell
+        form.add(deleteButton);
+
         return createTab(form, button, output);
     }
 

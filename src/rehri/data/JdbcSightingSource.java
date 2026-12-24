@@ -68,7 +68,22 @@ public class JdbcSightingSource implements SightingSource {
         }
     }
 
+    // removes the newest row of the sighting table
+    public void deleteNewest() {
+        String sql = "DELETE FROM sighting ORDER BY sighting_id DESC LIMIT 1";
+
+        try {
+            Connection connection = Database.connect();
+            Statement statement = connection.createStatement();
+            statement.executeUpdate(sql);
+            connection.close();
+        } catch (Exception error) {
+            throw new RuntimeException("Could not delete the sighting", error);
+        }
+    }
+
         // changes one vendor's listed value
+        // whether they want to be visible or not
     public void setListed(int vendorId, boolean listed) {
         String sql = "UPDATE vendor SET listed = ? WHERE vendor_id = ?";
 

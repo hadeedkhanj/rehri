@@ -62,6 +62,12 @@ public class RehriService {
         sightings.addAll(source.load());      // read it again
     }
 
+    public void deleteNewestReport() {
+        source.deleteNewest();             // deleting it in MySQL
+        sightings.clear();                 
+        sightings.addAll(source.load());   // emptying the old list and reading it again
+    }
+
     public int countSightings() {
         return sightings.size();
     }

@@ -57,3 +57,7 @@ INSERT INTO vendor (vendor_id, name, category) VALUES
 INSERT INTO reporter (reporter_id, label) VALUES
     (1, 'Reporter 1'), (2, 'Reporter 2'), (3, 'Reporter 3'), (4, 'Reporter 4'),
     (5, 'Reporter 5'), (6, 'Reporter 6'), (7, 'Reporter 7'), (8, 'Reporter 8');
+    
+    
+SELECT * FROM sighting LIMIT 10;
+SELECT * FROM sighting ORDER BY sighting_id DESC LIMIT 3;
